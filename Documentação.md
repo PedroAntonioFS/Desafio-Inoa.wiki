@@ -33,7 +33,7 @@
 ~~~python
 class BaseAssetNotifier(asset)
 ~~~
-Classe base de envio de notificações por e-mail, serve como interface para outras classe de envio de e-mail.
+Classe base de envio de notificações por e-mail para usuários, serve como interface para outras classes de envio de e-mail.
 
 > Parâmetros
 
@@ -66,6 +66,31 @@ Não há parâmetros ou retorno.
 
 #### SellAssetNotifier
 Extende: [BaseAssetNotifier](#BaseAssetNotifier)
+~~~python
+class SellAssetNotifier(BaseAssetNotifier)
+~~~
+
+Notificar com sugestão de venda de um ativo para um investidor.
+
+> Atributos
+
+nome    |descrição                                                                                                    |tipo
+--------|-------------------------------------------------------------------------------------------------------------|----
+subject | Assunto do e-mail                                                                                           |string
+message | Messagem com sugestão de venda de um ativo. Possui espaços para preencher com dados do ativo e do investidor|string
+
+> Métodos
+~~~python
+def get_message(self)
+~~~
+
+* Completa a messagem com os dados do ativo e do investidor.
+
+Retorna
+tipo  |descrição
+------|------------------
+string|mensagem do e-mail
+
 #### BuyAssetNotifier
 
 ### Funções
