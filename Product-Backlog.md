@@ -9,7 +9,7 @@ Notificação de venda    |Notificação de venda   |Enviar e-mail com sugestão
 Notificação de compra   |Notificação de compra  |Enviar e-mail com sugestão de compra quando o valor máximo definido pelo investidor for alcançado|7| [#27](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/27)
 Segurança e autenticação|Autenticação           |Permitir o usuário fazer login e logout                                                          |8| [#28](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/28)
 Segurança e autenticação|Definir permissões     |Permitir acesso as páginas apenas para usuários autenticados                                     |9| [#29](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/29)
-Segurança e autenticação|Cadastro               |Permitir cadastrar novo usuário                                                                  |10| [#43](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/43) [#44](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/44) [#45](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/45)
+Segurança e autenticação|Cadastro               |Permitir cadastrar novo usuário                                                                  |10| [#43](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/43) [#44](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/44) [#45](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/45) [#49](https://github.com/PedroAntonioFS/Desafio-Inoa/issues/49)
 
 
 
