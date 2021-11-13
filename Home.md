@@ -3,8 +3,8 @@
 # Glossário
 [Requisitos de Software](https://drive.google.com/file/d/1Yn1OREJIaLayQKNKZGOm9vAsNNeAHZDh/view?usp=sharing)
 
-[Arquitetura do Software]()
+[Arquitetura do Software](https://github.com/PedroAntonioFS/Desafio-Inoa/wiki/Arquitetura-do-Software)
 
-[Product Backlog]()
+[Product Backlog](https://github.com/PedroAntonioFS/Desafio-Inoa/wiki/Product-Backlog)
 
 [Documentação]()
