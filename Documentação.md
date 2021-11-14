@@ -89,9 +89,9 @@ nome      |descrição                                         |tipo
 label     |Rótulo do campo vísivel no template               |string
 
 Retorna
-tipo        |descrição
-------------|---------
-DecimalField|DecimalField criado
+tipo         |descrição
+-------------|---------
+DurationField|DurationField criado
 
 * get_object
 ~~~python
@@ -100,6 +100,16 @@ def get_object(model, *args, **kwargs)
 ~~~
 Busca uma instância de um Model
 
+Parâmetros
+nome                |descrição                                                                               |tipo
+--------------------|----------------------------------------------------------------------------------------|----
+model               |Model fonte da busca                                                                    |Model
+*args, **kwargs     |Listas de argumentos genéricos. Dessa forma é possível buscar por meio de algum atributo|dict
+
+Retorna
+tipo  |descrição
+------|---------
+Object|Instância encontrada
 
 * get_all_objects
 ~~~python
@@ -107,6 +117,16 @@ Busca uma instância de um Model
 def get_all_objects(model)
 ~~~
 Lista todas as instâncias de um Model
+
+Parâmetros
+nome                |descrição                                                                               |tipo
+--------------------|----------------------------------------------------------------------------------------|----
+model               |Model fonte da busca                                                                    |string
+
+Retorna
+tipo    |descrição
+--------|---------
+QuerySet|Conjunto das intâncias encontradas
 
 #### DjangoExceptionsFacade
 #### HttpFacade
