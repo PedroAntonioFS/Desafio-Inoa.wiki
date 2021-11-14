@@ -20,7 +20,7 @@
 ~~~python
 class ModelFacade
 ~~~
-Fachada para o módulos models do django.
+Fachada para o módulo django.db.models do django. Seus métodos são estáticos.
 
 > Métodos
 * create_ForeignKey
@@ -51,7 +51,7 @@ Parâmetros
 nome      |descrição                                    |tipo
 ----------|---------------------------------------------|----
 label     |Rótulo do campo vísivel no template          |string
-max_length|Tamanho máxim de string possível de armazenar|inteiro
+max_length|Tamanho máxim de string possível de armazenar|int
 
 Retorna
 tipo      |descrição
@@ -69,7 +69,7 @@ Parâmetros
 nome      |descrição                                         |tipo
 ----------|--------------------------------------------------|----
 label     |Rótulo do campo vísivel no template               |string
-max_digits|Quantidade máxima de digitas à esquerda da virgula|inteiro
+max_digits|Quantidade máxima de digitas à esquerda da virgula|int
 
 Retorna
 tipo        |descrição
@@ -119,9 +119,9 @@ def get_all_objects(model)
 Lista todas as instâncias de um Model
 
 Parâmetros
-nome                |descrição                                                                               |tipo
---------------------|----------------------------------------------------------------------------------------|----
-model               |Model fonte da busca                                                                    |string
+nome                |descrição           |tipo
+--------------------|--------------------|----
+model               |Model fonte da busca|string
 
 Retorna
 tipo    |descrição
@@ -129,10 +129,122 @@ tipo    |descrição
 QuerySet|Conjunto das intâncias encontradas
 
 #### DjangoExceptionsFacade
+~~~python
+class DjangoExceptionsFacade
+~~~
+Fachada para as exceções do django. Seus métodos são estáticos.
+
+> Métodos
+* raise_ValidationError
+~~~python
+@staticmethod
+def raise_ValidationError(message)
+~~~
+Chama a exceção ValidationError.
+
+Parâmetros
+nome   |descrição                                     |tipo
+-------|----------------------------------------------|----
+message|Messagem a ser visualizada na messagem de erro|string
+
+Retorna
+tipo           |descrição
+---------------|---------
+ValidationError|Exceção chamada
+
 #### HttpFacade
+~~~python
+class HttpFacade
+~~~
+Fachada para o módulo django.http do django. Seus métodos são estáticos.
+
+> Métodos
+* call_redirect
+~~~python
+@staticmethod
+def call_redirect(url)
+~~~
+Retorna um objeto do tipo HttpResponseRedirect para redirecionar o acesso para algum url.
+
+Parâmetros
+nome   |descrição           |tipo
+---|------------------------|----
+url|Url para onde redicionar|string
+
+Retorna
+tipo                |descrição
+--------------------|---------
+HttpResponseRedirect|Resposta Http do servidor com o redirecionamento
+
 #### MailFacade
+~~~python
+class MailFacade
+~~~
+Fachada para o módulo django.core.mail do django. Seus métodos são estáticos.
+
+> Métodos
+* call_send_mail
+~~~python
+@staticmethod
+def call_send_mail(subject, message, from_email, recipient_list)
+~~~
+Faz uma chamada à função send_mail para enviar um e-mail.
+
+Parâmetros
+nome          |descrição                 |tipo
+--------------|--------------------------|----
+subject       |Assunto do e-mail         |string
+message       |Corpo do e-mail (messagem)|string
+from_email    |Remetente do e-mail       |string
+recipient_list|Destinatários do e-mail   |list
+
 #### FormFacade
+~~~python
+class FormFacade
+~~~
+Fachada para o módulo django.forms do django. Seus métodos são estáticos.
+
+> Métodos
+~~~python
+@staticmethod
+def create_email_field(label="Email",required=False)
+~~~
+Cria um campo de e-mail para um formulário.
+
+Parâmetros
+nome    |descrição                          |tipo
+--------|-----------------------------------|----
+label   |Rótulo do campo vísivel no template|string
+required|Especifica se o campo é obrigatório|boolean
+
+Retorna
+tipo      |descrição
+----------|---------
+EmailField|Campo de e-mail criado
+
 #### B3Facade
+~~~python
+class B3Facade
+~~~
+Fachada para acesso à API REST [ALPHA VANTAGE](https://www.alphavantage.co/). Seus métodos são estáticos.
+
+> Métodos
+* get_asset_price
+~~~python
+@staticmethod
+def get_asset_price(asset)
+~~~
+Busca o preço de um ativo. Se não encontrar o ativo retorna a constante ASSET_NOT_FOUND_ERROR (valor -1) ou se ultrapassar o limite de pedidos da API retorna API_REQUEST_LIMIT_ERROR (valor -2)
+
+Parâmetros
+nome |descrição           |tipo
+-----|--------------------|----
+asset|Ativo fonte da busca|Asset
+
+Retorna
+tipo |descrição
+-----|---------
+float|Preço do ativo ou númeração indicando erro.
 
 ### Funções
 #### validate_negative
@@ -244,10 +356,10 @@ timedelta|Variável a ser formatada|timedelta
 
 > Retorna
 
-tipo   |descrição 
--------|-----------------------------------
-inteiro|Quantidade de dias
-string |Horas, minutos e segundos restantes
+tipo  |descrição 
+------|-----------------------------------
+int   |Quantidade de dias
+string|Horas, minutos e segundos restantes
 
 #### timed_asset_update
 ~~~python 
