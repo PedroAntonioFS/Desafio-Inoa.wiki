@@ -147,11 +147,6 @@ nome   |descrição                                     |tipo
 -------|----------------------------------------------|----
 message|Messagem a ser visualizada na messagem de erro|string
 
-Retorna
-tipo           |descrição
----------------|---------
-ValidationError|Exceção chamada
-
 #### HttpFacade
 ~~~python
 class HttpFacade
