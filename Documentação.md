@@ -17,6 +17,97 @@
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/facade.py)
 ### Classes
 #### ModelFacade
+~~~python
+class ModelFacade
+~~~
+Fachada para o módulos models do django.
+
+> Métodos
+* create_ForeignKey
+~~~python
+@staticmethod
+def create_ForeignKey(to)
+~~~
+Cria um campo de ForeignKey para ser usado em um Model.
+
+Parâmetros
+nome|descrição                       |tipo
+----|--------------------------------|----
+to  |Model fonte da chave estrangeira|Model
+
+Retorna
+tipo      |descrição
+----------|---------
+ForeignKey|ForeignKey criado
+
+* create_CharField
+~~~python
+@staticmethod
+def create_CharField(label, max_length)
+~~~
+Cria um campo de CharField para ser usado em um Model.
+
+Parâmetros
+nome      |descrição                                    |tipo
+----------|---------------------------------------------|----
+label     |Rótulo do campo vísivel no template          |string
+max_length|Tamanho máxim de string possível de armazenar|inteiro
+
+Retorna
+tipo      |descrição
+----------|---------
+CharField |CharField criado
+
+* create_MoneyField
+~~~python
+@staticmethod
+def create_MoneyField(label, max_digits)
+~~~
+Cria um campo de DecimalField com 2 casas decimais para ser usado em um Model. O objetivo é ser usado para campos de moeda.
+
+Parâmetros
+nome      |descrição                                         |tipo
+----------|--------------------------------------------------|----
+label     |Rótulo do campo vísivel no template               |string
+max_digits|Quantidade máxima de digitas à esquerda da virgula|inteiro
+
+Retorna
+tipo        |descrição
+------------|---------
+DecimalField|DecimalField criado
+
+* create_DurationField
+~~~python
+@staticmethod
+def create_DurationField(label)
+~~~
+Cria um campo de DurationField para ser usado em um Model.
+
+Parâmetros
+nome      |descrição                                         |tipo
+----------|--------------------------------------------------|----
+label     |Rótulo do campo vísivel no template               |string
+
+Retorna
+tipo        |descrição
+------------|---------
+DecimalField|DecimalField criado
+
+* get_object
+~~~python
+@staticmethod
+def get_object(model, *args, **kwargs)
+~~~
+Busca uma instância de um Model
+
+
+* get_all_objects
+~~~python
+@staticmethod
+def get_all_objects(model)
+~~~
+Lista todas as instâncias de um Model
+
 #### DjangoExceptionsFacade
 #### HttpFacade
 #### MailFacade
@@ -70,7 +161,7 @@ Extende: [BaseAssetNotifier](#BaseAssetNotifier)
 class SellAssetNotifier(BaseAssetNotifier)
 ~~~
 
-Notificar com sugestão de venda de um ativo para um investidor.
+Notificador com sugestão de venda de um ativo para um investidor.
 
 > Atributos
 
@@ -92,6 +183,31 @@ tipo  |descrição
 string|mensagem do e-mail
 
 #### BuyAssetNotifier
+Extende: [BaseAssetNotifier](#BaseAssetNotifier)
+~~~python
+class BuyAssetNotifier(BaseAssetNotifier)
+~~~
+
+Notificador com sugestão de compra de um ativo para um investidor.
+
+> Atributos
+
+nome    |descrição                                                                                                     |tipo
+--------|--------------------------------------------------------------------------------------------------------------|----
+subject | Assunto do e-mail                                                                                            |string
+message | Messagem com sugestão de compra de um ativo. Possui espaços para preencher com dados do ativo e do investidor|string
+
+> Métodos
+~~~python
+def get_message(self)
+~~~
+
+* Completa a messagem com os dados do ativo e do investidor.
+
+Retorna
+tipo  |descrição
+------|------------------
+string|mensagem do e-mail
 
 ### Funções
 #### split_timedelta
@@ -114,6 +230,16 @@ inteiro|Quantidade de dias
 string |Horas, minutos e segundos restantes
 
 #### timed_asset_update
+~~~python 
+def timed_asset_update(asset)
+~~~
+Atualiza periodicamente um ativo em um determinado intervalo de tempo. Além disso verifica notifica o investidor se necessário com uma sugestão de compra ou venda baseado nos túneis de preço.
+
+> Parâmetros
+
+nome     |descrição               |tipo
+---------|------------------------|---------
+asset    |Ativo a ser atualizado  |Asset
 
 ## models
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/models.py)
