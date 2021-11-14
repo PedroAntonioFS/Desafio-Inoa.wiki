@@ -248,6 +248,15 @@ float|Preço do ativo ou númeração indicando erro.
 
 ### Funções
 #### validate_negative
+~~~python
+def validate_negative(value)
+~~~
+Valida se o valor de um campo não é negatio, caso contrário chama a Exceção ValidationError.
+
+Parâmetros
+nome |descrição           |tipo
+-----|--------------------|----
+value|Valor a ser validado|float
 
 ## utils
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/utils.py)
