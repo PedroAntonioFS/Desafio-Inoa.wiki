@@ -381,6 +381,28 @@ asset    |Ativo a ser atualizado  |Asset
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/models.py)
 ### Classes
 #### Asset
+Extende: [django.db.models.Model](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model)
+~~~python
+class Asset(models.Model)
+~~~
+Representa um ativo salvo por investidor no banco de dados para acompanhamento.
+
+> Atributos
+
+nome      |descrição                                                  |tipo
+----------|-----------------------------------------------------------|--------------
+investor  |Investidor que salvou o ativo                              |ForeignKey
+ticker    |Ticker que representa o ativo na B3                        |CharField
+price     |Preço do ativo na B3                                       |DecimalField
+max_limit |Limite no preço para indicar sugestão de venda do ativo    |DecimalField
+max_limit |Limite no preço para indicar sugestão de compra do ativo   |DecimalField
+sleep_time|Periodicidade de atualização do preço do ativo pelo sistema|DurantionField
+
+> Classes internas
+* Meta
+
+Ver [Model instace reference](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model) e [Model Metal Options](https://docs.djangoproject.com/en/3.2/ref/models/options/)
+
 ## forms
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/forms.py)
 ### Classes
