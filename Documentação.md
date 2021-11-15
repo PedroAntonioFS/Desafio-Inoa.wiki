@@ -644,10 +644,10 @@ success_url  |Link para redirecionar em caso de sucesso              |string
 ## constants
 Possui contantes utilizadas pelo app
 
-Contante               |descrição                                                  |tipo  
------------------------|-----------------------------------------------------------|------
-ASSET_NOT_FOUND_ERROR  |Indica que um ativo não encontrada pela API REST           |string
-API_REQUEST_LIMIT_ERROR|Indica que o limite de requisições à API REST foi alcançado|string
+Contante               |descrição                                                  |tipo  |valor
+-----------------------|-----------------------------------------------------------|------|-----
+ASSET_NOT_FOUND_ERROR  |Indica que um ativo não encontrada pela API REST           |string|-1
+API_REQUEST_LIMIT_ERROR|Indica que o limite de requisições à API REST foi alcançado|string|-2
 
 ## apps
 ## Classes
