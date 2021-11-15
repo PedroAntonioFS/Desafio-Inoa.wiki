@@ -599,7 +599,7 @@ Executa o método da classe pai e adiciona `day` e `remain_time` no dicionário 
 ~~~python
 def form_valid(self, form)
 ~~~
-Produz uma instância a partir do formulário, atribui o usuário corrente como investidor e preço encontrado, salva a instância e cria uma Thread para atualização periodica do ativo.
+Produz uma instância a partir do formulário, atribui preço encontrado e salva a instância.
 
 Parâmetros
 nome|descrição           |tipo
@@ -618,9 +618,25 @@ class DeleteAssetView(LoginRequiredMixin, DeleteView)
 ~~~
 Essa view deleta um ativo salvo por um investidor.
 
+> Atributos
+
+nome         |descrição                                              |tipo
+-------------|-------------------------------------------------------|---------
+template_name|Localização do template usado na view                  |string
+model        |Model utilizado na view                                |Model
+success_url  |Link para redirecionar em caso de sucesso              |string
+
 #### CreateUserView
 Extende: [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#createview)
 ~~~python
 class CreateUserView(CreateView)
 ~~~
 Essa view disponibiliza o formulário CustomUserCreationForm pelo método 'GET' com uma instância e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+
+> Atributos
+
+nome         |descrição                                              |tipo
+-------------|-------------------------------------------------------|---------
+template_name|Localização do template usado na view                  |string
+form_class   |ModelForm utilizado na view                            |ModelForm
+success_url  |Link para redirecionar em caso de sucesso              |string
