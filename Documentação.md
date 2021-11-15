@@ -28,7 +28,7 @@ Fachada para o módulo django.db.models do django. Seus métodos são estáticos
 @staticmethod
 def create_ForeignKey(to)
 ~~~
-Cria um campo de ForeignKey para ser usado em um Model.
+Cria um campo ForeignKey para ser usado em um Model.
 
 Parâmetros
 nome|descrição                       |tipo
@@ -45,13 +45,13 @@ ForeignKey|ForeignKey criado
 @staticmethod
 def create_CharField(label, max_length)
 ~~~
-Cria um campo de CharField para ser usado em um Model.
+Cria um campo CharField para ser usado em um Model.
 
 Parâmetros
 nome      |descrição                                    |tipo
 ----------|---------------------------------------------|----
 label     |Rótulo do campo vísivel no template          |string
-max_length|Tamanho máxim de string possível de armazenar|int
+max_length|Tamanho máximo de string possível de armazenar|int
 
 Retorna
 tipo      |descrição
@@ -63,13 +63,13 @@ CharField |CharField criado
 @staticmethod
 def create_MoneyField(label, max_digits)
 ~~~
-Cria um campo de DecimalField com 2 casas decimais para ser usado em um Model. O objetivo é ser usado para campos de moeda.
+Cria um campo DecimalField com 2 casas decimais para ser usado em um Model. O objetivo é ser usado para campos de moeda.
 
 Parâmetros
 nome      |descrição                                         |tipo
 ----------|--------------------------------------------------|----
 label     |Rótulo do campo vísivel no template               |string
-max_digits|Quantidade máxima de digitas à esquerda da virgula|int
+max_digits|Quantidade máxima de digitos à esquerda da virgula|int
 
 Retorna
 tipo        |descrição
@@ -81,7 +81,7 @@ DecimalField|DecimalField criado
 @staticmethod
 def create_DurationField(label)
 ~~~
-Cria um campo de DurationField para ser usado em um Model.
+Cria um campo DurationField para ser usado em um Model.
 
 Parâmetros
 nome      |descrição                                         |tipo
@@ -202,9 +202,9 @@ Fachada para o módulo django.forms do django. Seus métodos são estáticos.
 > Métodos
 ~~~python
 @staticmethod
-def create_email_field(label="Email",required=False)
+def create_EmailField(label="Email",required=False)
 ~~~
-Cria um campo de e-mail para um formulário.
+Cria um campo EmailField para um formulário.
 
 Parâmetros
 nome    |descrição                          |tipo
@@ -246,7 +246,7 @@ float|Preço do ativo ou númeração indicando erro.
 ~~~python
 def validate_negative(value)
 ~~~
-Valida se o valor de um campo não é negatio, caso contrário chama a Exceção ValidationError.
+Valida se o valor de um campo não é negativo, caso contrário chama a Exceção ValidationError.
 
 Parâmetros
 nome |descrição           |tipo
@@ -288,8 +288,6 @@ Retorna a messagem a ser usada no e-mail. Não há implementação aqui, esse tr
 def send_email(self)
 ~~~
 Envia um e-mail.
-
-Não há parâmetros ou retorno.
 
 #### SellAssetNotifier
 Extende: [BaseAssetNotifier](#BaseAssetNotifier)
@@ -350,7 +348,7 @@ string|mensagem do e-mail
 ~~~python 
 def split_timedelta(timedelta)
 ~~~
-Divide uma variável do tipo `timedelta` do python em quantidade de dias e o tempo restante em um string no formato `horas:minutos:segundo` (Ex: 12:20:30)
+Divide uma variável do tipo `timedelta` do python em quantidade de dias e o tempo restante em um string no formato `horas:minutos:segundos` (Ex: 12:20:30)
 
 > Parâmetros
 
@@ -369,7 +367,7 @@ string|Horas, minutos e segundos restantes
 ~~~python 
 def timed_asset_update(asset)
 ~~~
-Atualiza periodicamente um ativo em um determinado intervalo de tempo. Além disso verifica notifica o investidor se necessário com uma sugestão de compra ou venda baseado nos túneis de preço.
+Atualiza periodicamente um ativo em um determinado intervalo de tempo. Além disso verifica e notifica o investidor se necessário com uma sugestão de compra ou venda baseado nos túneis de preço.
 
 > Parâmetros
 
@@ -385,13 +383,13 @@ Extende: [django.db.models.Model](https://docs.djangoproject.com/en/3.2/ref/mode
 ~~~python
 class Asset(models.Model)
 ~~~
-Representa um ativo salvo por investidor no banco de dados para acompanhamento.
+Representa um ativo escolhido por um investidor para acompanhamento.
 
 > Atributos
 
 nome      |descrição                                                  |tipo
 ----------|-----------------------------------------------------------|--------------
-investor  |Investidor que salvou o ativo                              |ForeignKey
+investor  |Investidor que escolheu o ativo                            |ForeignKey
 ticker    |Ticker que representa o ativo na B3                        |CharField
 price     |Preço do ativo na B3                                       |DecimalField
 max_limit |Limite no preço para indicar sugestão de venda do ativo    |DecimalField
@@ -406,10 +404,10 @@ class Meta
 Ver [Model instace reference](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model) e [Model Meta Options](https://docs.djangoproject.com/en/3.2/ref/models/options/)
 
 Atributos
-nome           |descrição                                          |tipo
----------------|---------------------------------------------------|----
-verbose_name   |Nome do Model visível no template                  |string
-unique_together|Os campos investor e ticker devem ser únicos juntos|list
+nome           |descrição                                                     |tipo
+---------------|--------------------------------------------------------------|------
+verbose_name   |Nome do Model visível no template                             |string
+unique_together|Indica que os campos investor e ticker devem ser únicos juntos|list
 
 ## forms
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/forms.py)
@@ -423,8 +421,6 @@ Formulário para um Ativo.
 
 > Atributos
 
-Além dos herdados de ModelFrom
-
 nome |descrição        |tipo
 -----|-----------------|----
 price|Preço de uma ação|float
@@ -436,7 +432,7 @@ def clean(self)
 ~~~
 Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/) e [Form and field validation](https://docs.djangoproject.com/en/3.2/ref/forms/validation/). 
 
-Além dos lógica herdada, válida se `min_limit < max_limit`, o ativo foi encontrado e o limite máximo de solicitações a API REST não foi alcançado. Se não passar em alguma validação, então chama uma exceção.
+Além dos lógica herdada, valida se `min_limit < max_limit`, o ativo foi encontrado e o limite máximo de solicitações a API REST não foi alcançado. Se não passar em alguma validação, então chama uma exceção.
 
 > Classes internas
 * Meta
@@ -457,7 +453,7 @@ Extende: [django.contrib.auth.forms.UserCreationForm](https://docs.djangoproject
 ~~~python
 class CustomUserCreationForm(UserCreationForm)
 ~~~
-Formulário de cadastro de um usuário.
+Formulário customizado de cadastro de um usuário.
 
 > Atributos
 
@@ -472,12 +468,20 @@ def save(self, commit=True)
 ~~~
 Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
 
+Salva os dados de um formulário válido na entidade respectiva no banco de dados.
+
 > Classes internas
 * Meta
 ~~~python
 class Meta
 ~~~
 Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
+
+Atributos
+nome   |descrição                             |tipo
+-------|--------------------------------------|----
+model  |Model utilizado no ModelForm          |Model
+fields |Campos a serem incluídos no formulário|string
 
 ## views
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/views.py)
@@ -487,21 +491,21 @@ Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/
 ~~~python
 class AssetsListView(LoginRequiredMixin, ListView)
 ~~~
-Essa view lista os ativos salvos por um investidor.
+Essa view lista os selecionados por um investidor.
 
 > Atributos
 
-nome         |descrição                                |tipo
--------------|-----------------------------------------|------
-template_name|Localização do template usado na view    |string
-model        |Model utilizado na view                  |Model
+nome         |descrição                            |tipo
+-------------|-------------------------------------|------
+template_name|Localização do template usado na view|string
+model        |Model utilizado na view              f|Model
 
 > Métodos
 * get_queryset
 ~~~python
 def  get_queryset(self)
 ~~~
-Chama o método da classe pai e filtra o conjunto retornado pelo usuário corrente (investidor).
+Chama o método da classe pai e filtra o conjunto retornado por ativos do usuário corrente (investidor).
 
 Retorna
 tipo    |descrição
@@ -513,7 +517,7 @@ Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/
 ~~~python
 class AddAssetView(LoginRequiredMixin, CreateView)
 ~~~
-Essa view disponibiliza o formulário AssetForm pelo método 'GET' e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+Essa view disponibiliza o formulário AssetForm pelo método 'GET' e valida o formulário no método 'POST', salva se válido ou retorna erro ao usuário se não válido.
 
 > Atributos
 
@@ -522,7 +526,7 @@ nome         |descrição                                              |tipo
 template_name|Localização do template usado na view                  |string
 form_class   |ModelForm utilizado na view                            |ModelForm
 success_url  |Link para redirecionar em caso de sucesso              |string
-price        |Preço de um ativo a ser adicionado ou númeração de erro|float
+price        |Preço de um ativo a ser adicionado ou numeração de erro|float
 
 > Métodos
 * post
@@ -547,7 +551,7 @@ Executa o método da classe pai e adiciona `day` e `remain_time` no dicionário 
 ~~~python
 def form_valid(self, form)
 ~~~
-Produz uma instância a partir do formulário, atribui o usuário corrente como investidor e preço encontrado, salva a instância e cria uma Thread para atualização periodica do ativo.
+Produz uma instância a partir do formulário, atribui o usuário corrente como investidor e o preço encontrado como preço do ativo, salva a instância e cria uma Thread para atualização periódica da cotação.
 
 Parâmetros
 nome|descrição           |tipo
@@ -557,14 +561,14 @@ form|Formulário utilizado|AssetForm
 Retorna
 tipo                |descrição
 --------------------|------------------------------
-HttpResponseRedirect|Redirecionamento para resposta
+HttpResponseRedirect|Redirecionamento para a resposta
 
 #### UpdateAssetView
 Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [UpdateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#updateview)
 ~~~python
 class UpdateAssetView(LoginRequiredMixin, UpdateView)
 ~~~
-Essa view disponibiliza o formulário AssetForm pelo método 'GET' com uma instância e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+Essa view disponibiliza o formulário AssetForm pelo método 'GET' com uma instância e valida o formulário no método 'POST', salva se válido ou retorna erro ao usuário se não válido.
 
 > Atributos
 
@@ -599,7 +603,7 @@ Executa o método da classe pai e adiciona `day` e `remain_time` no dicionário 
 ~~~python
 def form_valid(self, form)
 ~~~
-Produz uma instância a partir do formulário, atribui preço encontrado e salva a instância.
+Produz uma instância a partir do formulário, atualiza com o preço encontrado e salva a instância.
 
 Parâmetros
 nome|descrição           |tipo
@@ -609,7 +613,7 @@ form|Formulário utilizado|AssetForm
 Retorna
 tipo                |descrição
 --------------------|---------
-HttpResponseRedirect|Redirecionamento para resposta
+HttpResponseRedirect|Redirecionamento para a resposta
 
 #### DeleteAssetView
 Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [DeleteAssetView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#deleteview)
@@ -631,7 +635,7 @@ Extende: [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-view
 ~~~python
 class CreateUserView(CreateView)
 ~~~
-Essa view disponibiliza o formulário CustomUserCreationForm pelo método 'GET' com uma instância e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+Essa view disponibiliza o formulário CustomUserCreationForm pelo método 'GET' e valida o formulário no método 'POST', salva se válido ou retorna erro ao usuário se não válido.
 
 > Atributos
 
@@ -642,12 +646,12 @@ form_class   |ModelForm utilizado na view                            |ModelForm
 success_url  |Link para redirecionar em caso de sucesso              |string
 
 ## constants
-Possui contantes utilizadas pelo app
+Possui contantes utilizadas pelo app.
 
-Contante               |descrição                                                  |tipo  |valor
------------------------|-----------------------------------------------------------|------|-----
-ASSET_NOT_FOUND_ERROR  |Indica que um ativo não encontrada pela API REST           |string|-1
-API_REQUEST_LIMIT_ERROR|Indica que o limite de requisições à API REST foi alcançado|string|-2
+Contante               |descrição                                                     |tipo  |valor
+-----------------------|--------------------------------------------------------------|------|-----
+ASSET_NOT_FOUND_ERROR  |Indica que o ativo não foi encontrada pela API REST           |string|-1
+API_REQUEST_LIMIT_ERROR|Indica que o limite de requisições à API REST foi alcançado   |string|-2
 
 ## apps
 ## Classes
@@ -672,7 +676,7 @@ Fonte: [Configuração da aplicação](https://docs.djangoproject.com/pt-br/3.2/
 ~~~python
 def ready(self)
 ~~~
-Durante a inicialização é criado threads para a atualização de cada ativo cadastrado no banco de dados
+Durante a inicialização é criado threads para a atualização de cada ativo cadastrado no banco de dados.
 
 ## poll_extra (templatetags/poll_extra.py)
 ## Funções
