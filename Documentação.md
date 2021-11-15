@@ -445,6 +445,7 @@ class CustomUserCreationForm(UserCreationForm)
 Formulário de cadastro de um usuário.
 
 > Atributos
+
 nome |descrição        |tipo
 -----|-----------------|----------
 email|E-mail do usuário|EmailField
@@ -454,7 +455,7 @@ email|E-mail do usuário|EmailField
 ~~~python
 def save(self, commit=True)
 ~~~
-Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/)
+Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
 
 > Classes internas
 * Meta
@@ -467,7 +468,33 @@ Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/fo
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/views.py)
 ### Classes
 #### AssetsListView
+Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [ListView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-display/#listview)
+~~~python
+class AssetsListView(LoginRequiredMixin, ListView)
+~~~
+
+> Atributos
+
 #### AddAssetView
+Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#createview)
+~~~python
+class AddAssetView(LoginRequiredMixin, CreateView)
+~~~
+
 #### UpdateAssetView
+Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [UpdateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#updateview)
+~~~python
+class UpdateAssetView(LoginRequiredMixin, UpdateView)
+~~~
+
 #### DeleteAssetView
+Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [DeleteAssetView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#deleteview)
+~~~python
+class DeleteAssetView(LoginRequiredMixin, DeleteView)
+~~~
+
 #### CreateUserView
+Extende: [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#createview)
+~~~python
+class CreateUserView(CreateView)
+~~~
