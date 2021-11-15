@@ -400,14 +400,69 @@ sleep_time|Periodicidade de atualização do preço do ativo pelo sistema|Durant
 
 > Classes internas
 * Meta
-
-Ver [Model instace reference](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model) e [Model Metal Options](https://docs.djangoproject.com/en/3.2/ref/models/options/)
+~~~python
+class Meta
+~~~
+Ver [Model instace reference](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model) e [Model Meta Options](https://docs.djangoproject.com/en/3.2/ref/models/options/)
 
 ## forms
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/forms.py)
 ### Classes
 #### AssetForm
+Extende: [django.forms.ModelForm](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/)
+~~~python
+class AssetForm(ModelForm)
+~~~
+Formulário para um Ativo.
+
+> Atributos
+
+Além dos herdados de ModelFrom
+
+nome |descrição        |tipo
+-----|-----------------|----
+price|Preço de uma ação|float
+
+> Métodos
+* clean
+~~~python
+def clean(self)
+~~~
+Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/) e [Form and field validation](https://docs.djangoproject.com/en/3.2/ref/forms/validation/). 
+
+> Classes internas
+* Meta
+~~~python
+class Meta
+~~~
+Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
+
 #### CustomUserCreationForm
+Extende: [django.contrib.auth.forms.UserCreationForm](https://docs.djangoproject.com/en/3.2/topics/auth/default/#django.contrib.auth.forms.UserCreationForm)
+~~~python
+class CustomUserCreationForm(UserCreationForm)
+~~~
+Formulário de cadastro de um usuário.
+
+> Atributos
+nome |descrição        |tipo
+-----|-----------------|----------
+email|E-mail do usuário|EmailField
+
+> Métodos
+* save
+~~~python
+def save(self, commit=True)
+~~~
+Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/)
+
+> Classes internas
+* Meta
+~~~python
+class Meta
+~~~
+Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
+
 ## views
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/views.py)
 ### Classes
