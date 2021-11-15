@@ -640,3 +640,56 @@ nome         |descrição                                              |tipo
 template_name|Localização do template usado na view                  |string
 form_class   |ModelForm utilizado na view                            |ModelForm
 success_url  |Link para redirecionar em caso de sucesso              |string
+
+## constants
+Possui contantes utilizadas pelo app
+
+Contante               |descrição                                                  |tipo  
+-----------------------|-----------------------------------------------------------|------
+ASSET_NOT_FOUND_ERROR  |Indica que um ativo não encontrada pela API REST           |string
+API_REQUEST_LIMIT_ERROR|Indica que o limite de requisições à API REST foi alcançado|string
+
+## apps
+## Classes
+#### CoreConfig
+Extende [django.apps.AppConfig](https://docs.djangoproject.com/en/3.2/ref/applications/#django.apps.AppConfig)
+~~~python
+class CoreConfig(AppConfig)
+~~~
+"Objetos de configuração de uma aplicação armazenam meta-dados para uma aplicacão. Alguns atributos podem ser configurados nas subclasses AppConfig. Outros são definidos pelo Django e são somente para leitura." Retirado de [Configuração da aplicação](https://docs.djangoproject.com/pt-br/3.2/ref/applications/#application-configuration)
+
+> Atributos
+
+nome              |descrição                                                                                     |tipo
+------------------|----------------------------------------------------------------------------------------------|------
+name              |O caminho completo da aplicação para o Python                                                 |string
+default_auto_field|O tipo implícito para chaves primárias a serem adicionadas aos modelos dentro deste aplicativo|string
+
+Fonte: [Configuração da aplicação](https://docs.djangoproject.com/pt-br/3.2/ref/applications/#application-configuration)
+
+> Métodos
+* ready
+~~~python
+def ready(self)
+~~~
+Durante a inicialização é criado threads para a atualização de cada ativo cadastrado no banco de dados
+
+## poll_extra (templatetags/poll_extra.py)
+## Funções
+### format_timedelta_in_pt_br
+~~~python
+def format_timedelta_in_pt_br(timedelta)
+~~~
+Converte o tipo timedelta para uma string no formato `XX dias, XX:XX:XX` (Ex. 2 dias, 02:30:20)
+
+> Atributos
+
+nome     |descrição                             |tipo
+---------|--------------------------------------|----
+timedelta|timedelta a ser convertido e formatado|timedelta
+
+> Métodos
+
+tipo  |descrição
+------|----------------
+string|string formatada
