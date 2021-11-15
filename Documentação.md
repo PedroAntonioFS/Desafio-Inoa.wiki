@@ -405,6 +405,12 @@ class Meta
 ~~~
 Ver [Model instace reference](https://docs.djangoproject.com/en/3.2/ref/models/instances/#django.db.models.Model) e [Model Meta Options](https://docs.djangoproject.com/en/3.2/ref/models/options/)
 
+Atributos
+nome           |descrição                                          |tipo
+---------------|---------------------------------------------------|----
+verbose_name   |Nome do Model visível no template                  |string
+unique_together|Os campos investor e ticker devem ser únicos juntos|list
+
 ## forms
 [source](https://github.com/PedroAntonioFS/Desafio-Inoa/blob/main/core/forms.py)
 ### Classes
@@ -430,12 +436,21 @@ def clean(self)
 ~~~
 Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/) e [Form and field validation](https://docs.djangoproject.com/en/3.2/ref/forms/validation/). 
 
+Além dos lógica herdada, válida se `min_limit < max_limit`, o ativo foi encontrado e o limite máximo de solicitações a API REST não foi alcançado. Se não passar em alguma validação, então chama uma exceção.
+
 > Classes internas
 * Meta
 ~~~python
 class Meta
 ~~~
 Ver [Creating forms from models](https://docs.djangoproject.com/en/3.2/topics/forms/modelforms/).
+
+Atributos
+nome   |descrição                             |tipo
+-------|--------------------------------------|----
+model  |Model utilizado no ModelForm          |Model
+fields |Campos a serem incluídos no formulário|string
+exclude|Campos a serem excluídos do formulário|list
 
 #### CustomUserCreationForm
 Extende: [django.contrib.auth.forms.UserCreationForm](https://docs.djangoproject.com/en/3.2/topics/auth/default/#django.contrib.auth.forms.UserCreationForm)
@@ -472,29 +487,140 @@ Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/
 ~~~python
 class AssetsListView(LoginRequiredMixin, ListView)
 ~~~
+Essa view lista os ativos salvos por um investidor.
 
 > Atributos
+
+nome         |descrição                                |tipo
+-------------|-----------------------------------------|------
+template_name|Localização do template usado na view    |string
+model        |Model utilizado na view                  |Model
+
+> Métodos
+* get_queryset
+~~~python
+def  get_queryset(self)
+~~~
+Chama o método da classe pai e filtra o conjunto retornado pelo usuário corrente (investidor).
+
+Retorna
+tipo    |descrição
+--------|--------------------------------------
+QuerySet|Lista de ativos do investidor corrente
 
 #### AddAssetView
 Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#createview)
 ~~~python
 class AddAssetView(LoginRequiredMixin, CreateView)
 ~~~
+Essa view disponibiliza o formulário AssetForm pelo método 'GET' e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+
+> Atributos
+
+nome         |descrição                                              |tipo
+-------------|-------------------------------------------------------|---------
+template_name|Localização do template usado na view                  |string
+form_class   |ModelForm utilizado na view                            |ModelForm
+success_url  |Link para redirecionar em caso de sucesso              |string
+price        |Preço de um ativo a ser adicionado ou númeração de erro|float
+
+> Métodos
+* post
+~~~python
+def post(self, request, *args, **kwargs)
+~~~
+Busca o preço do ativo e depois executa o método da classe pai. Parâmetros e retorno verificar herança.
+
+* get_form_kwargs
+~~~python
+def get_form_kwargs(self)
+~~~
+Executa o método da classe pai e adiciona o atributo `price` no dicionário kwargs. Parâmetros e retorno verificar herança.
+
+* get_context_data
+~~~python
+def get_context_data(self, **kwargs)
+~~~
+Executa o método da classe pai e adiciona `day` e `remain_time` no dicionário de contexto. Parâmetros e retorno verificar herança.
+
+* form_valid
+~~~python
+def form_valid(self, form)
+~~~
+Produz uma instância a partir do formulário, atribui o usuário corrente como investidor e preço encontrado, salva a instância e cria uma Thread para atualização periodica do ativo.
+
+Parâmetros
+nome|descrição           |tipo
+----|--------------------|---------
+form|Formulário utilizado|AssetForm
+
+Retorna
+tipo                |descrição
+--------------------|------------------------------
+HttpResponseRedirect|Redirecionamento para resposta
 
 #### UpdateAssetView
 Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [UpdateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#updateview)
 ~~~python
 class UpdateAssetView(LoginRequiredMixin, UpdateView)
 ~~~
+Essa view disponibiliza o formulário AssetForm pelo método 'GET' com uma instância e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
+
+> Atributos
+
+nome         |descrição                                              |tipo
+-------------|-------------------------------------------------------|---------
+template_name|Localização do template usado na view                  |string
+form_class   |ModelForm utilizado na view                            |ModelForm
+model        |Model utilizado na view                                |Model
+success_url  |Link para redirecionar em caso de sucesso              |string
+price        |Preço de um ativo a ser adicionado ou númeração de erro|float
+
+> Métodos
+* post
+~~~python
+def post(self, request, *args, **kwargs)
+~~~
+Busca o preço do ativo e depois executa o método da classe pai. Parâmetros e retorno verificar herança.
+
+* get_form_kwargs
+~~~python
+def get_form_kwargs(self)
+~~~
+Executa o método da classe pai e adiciona o atributo `price` no dicionário kwargs. Parâmetros e retorno verificar herança.
+
+* get_context_data
+~~~python
+def get_context_data(self, **kwargs)
+~~~
+Executa o método da classe pai e adiciona `day` e `remain_time` no dicionário de contexto. Parâmetros e retorno verificar herança.
+
+* form_valid
+~~~python
+def form_valid(self, form)
+~~~
+Produz uma instância a partir do formulário, atribui o usuário corrente como investidor e preço encontrado, salva a instância e cria uma Thread para atualização periodica do ativo.
+
+Parâmetros
+nome|descrição           |tipo
+----|--------------------|---------
+form|Formulário utilizado|AssetForm
+
+Retorna
+tipo                |descrição
+--------------------|---------
+HttpResponseRedirect|Redirecionamento para resposta
 
 #### DeleteAssetView
 Extende: [LoginRequiredMixin](https://docs.djangoproject.com/en/3.2/topics/auth/default/), [DeleteAssetView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#deleteview)
 ~~~python
 class DeleteAssetView(LoginRequiredMixin, DeleteView)
 ~~~
+Essa view deleta um ativo salvo por um investidor.
 
 #### CreateUserView
 Extende: [CreateView](https://docs.djangoproject.com/en/3.2/ref/class-based-views/generic-editing/#createview)
 ~~~python
 class CreateUserView(CreateView)
 ~~~
+Essa view disponibiliza o formulário CustomUserCreationForm pelo método 'GET' com uma instância e valida os formulário no método 'POST', salva se válido ou retorno erro ao usuário se não válido.
